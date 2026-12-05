@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kimkay FX Academy - Forex Mentorship</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#ffffff">
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #112742;
+            --muted: #4a6179;
+            --blue: #1b62a3;
+            --blue-dark: #144b81;
+            --sky: #eaf6ff;
+            --line: #dbe9f4;
+            --shadow: 0 24px 60px -42px #3884c68c, 0 8px 24px -18px #29629952;
+            --heading: Outfit, sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        body, h1, h2, h3, p, figure { margin: 0; }
+        body { background: #fff; color: var(--ink); font: 500 1rem/1.65 Manrope, sans-serif; }
+        h1, h2, h3 { font-family: var(--heading); line-height: 1.05; font-weight: 600; }
+        a { color: inherit; }
+        button { font: inherit; }
+        img { max-width: 100%; }
+        [hidden] { display: none !important; }
+        :focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
+        [id] { scroll-margin-top: 112px; }
+        .container { width: min(100% - 56px, 1240px); margin-inline: auto; }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid var(--line);
+            background: rgb(255 255 255 / .94);
+            backdrop-filter: blur(14px);
+        }
+        .header-content { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+        .logo { display: inline-flex; align-items: center; gap: 11px; font: 600 1.3rem/.95 var(--heading); text-decoration: none; }
+        .logo small { display: block; margin-top: 5px; color: var(--blue); font: 800 .57rem/1 Manrope, sans-serif; letter-spacing: .17em; text-transform: uppercase; }
+        .brand-mark {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            overflow: hidden;
+            border: 1px solid #82b9e5;
+            border-radius: 13px;
+            background: linear-gradient(145deg, #f6fbff 8%, #a6d7ff 90%);
+            box-shadow: inset 0 2px 1px #fff, 0 4px 0 #a2c7e6, 0 8px 15px -7px #5897cb;
+            color: #194b76;
+            font: 700 1.1rem/1 var(--heading);
+            letter-spacing: -.06em;
+        }
+        .brand-mark img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: white; }
+        nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(14px, 2.1vw, 34px); margin: 0; padding: 0; list-style: none; }
+        nav a { font-size: .84rem; font-weight: 800; color: var(--muted); text-decoration: none; }
+        nav a:hover, .footer-links a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 21px;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            font-size: .9rem;
+            font-weight: 800;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn:active { transform: translateY(1px); }
+        .btn-primary, .whatsapp-btn { background: var(--blue); color: #fff; box-shadow: 0 4px 0 var(--blue-dark), 0 12px 20px -13px var(--blue); }
+        .btn-primary:hover, .whatsapp-btn:hover { background: var(--blue-dark); }
+        .btn-outline, .btn-back { background: #fff; color: var(--ink); border-color: #cbddeb; }
+        .btn-outline:hover, .btn-back:hover { background: var(--sky); }
+        .btn-block { display: flex; width: 100%; }
+
+        .hero { position: relative; isolation: isolate; overflow: hidden; }
+        .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; min-height: clamp(535px, 52vw, 715px); padding-block: 40px 54px; }
+        .hero-content { position: relative; z-index: 1; }
+        .eyebrow, .section-kicker {
+            color: var(--blue);
+            font-size: .69rem;
+            font-weight: 800;
+            letter-spacing: .17em;
+            text-transform: uppercase;
+        }
+        .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: #f7fcff; }
+        .eyebrow span { width: 7px; height: 7px; border-radius: 50%; background: #599ddd; box-shadow: 0 0 0 3px #e0f2ff; }
+        .hero h1 { margin-top: 23px; font-size: clamp(3.2rem, 6.25vw, 6.25rem); letter-spacing: -.073em; line-height: .99; }
+        .hero h1 em { color: var(--blue); font-style: normal; }
+        .hero-description { max-width: 43ch; margin-top: 24px; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.13rem); }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+        .hero-art { position: relative; width: 114%; margin-inline: -6%; align-self: center; }
+        .hero-art img { display: block; width: 100%; height: auto; animation: sculpture-in .85s ease-out both; }
+        .hero-art figcaption { position: absolute; right: 8%; bottom: 2%; display: flex; gap: 10px; align-items: center; color: var(--blue-dark); font: 700 .64rem/1.1 Manrope, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+        .hero-art figcaption span:last-child { color: var(--muted); border-left: 1px solid #afccdf; padding-left: 10px; }
+        .hero-index { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line); }
+        .hero-index span { padding: 19px 16px; color: var(--muted); text-align: center; font-size: .75rem; font-weight: 800; letter-spacing: .075em; text-transform: uppercase; }
+        .hero-index span + span { border-left: 1px solid var(--line); }
+        .hero-index b { margin-right: 8px; color: var(--blue); }
+
+        .performance, .courses, .cta, .join-section { padding-block: clamp(56px, 8vw, 110px); }
+        .performance > .container { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10px 40px; }
+        .performance .section-kicker { align-self: end; }
+        .performance .section-title { grid-row: 2; align-self: start; }
+        .section-title, .cta h2, .join-section h2 { font-size: clamp(2.25rem, 4.3vw, 4rem); letter-spacing: -.055em; }
+        .stats {
+            grid-column: 2;
+            grid-row: span 2;
+            align-self: center;
+            padding: clamp(22px, 4vw, 42px);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            background: linear-gradient(145deg, #fff 14%, var(--sky));
+            box-shadow: 0 5px 0 #edf5fc, var(--shadow);
+        }
+        .stats h3 { font-size: 1.25rem; }
+        .stats-value { margin-block: 12px 4px; color: var(--blue); font: 600 clamp(2.65rem, 6vw, 4.4rem)/1 var(--heading); letter-spacing: -.065em; }
+        .stats-desc, .section-header > p:not(.section-kicker), .cta p, .join-section p, .footer-column p { color: var(--muted); }
+        .courses { border-block: 1px solid var(--line); }
+        .section-header { margin-bottom: 32px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; }
+        .section-header h2, .cta h2 { margin-block: 10px 14px; }
+        .course-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 21px; }
+        .course-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: white; box-shadow: 0 4px 0 #eff6fc, var(--shadow); transition: transform 180ms ease, box-shadow 180ms ease; }
+        .course-card:hover { transform: translateY(-4px); box-shadow: 0 7px 0 #e3f1fd, var(--shadow); }
+        .course-header { position: relative; padding: 24px; background: linear-gradient(135deg, #f9fcff, var(--sky)); border-bottom: 1px solid var(--line); }
+        .course-header p { color: var(--muted); }
+        .course-title { font-size: 1.55rem; }
+        .course-price { margin-block: 8px; color: var(--blue); font: 600 2.6rem/1 var(--heading); letter-spacing: -.04em; }
+        .course-price span { color: var(--muted); font: 700 .83rem/1.2 Manrope, sans-serif; letter-spacing: 0; }
+        .popular-badge { display: table; margin-bottom: 8px; padding: 4px 8px; border: 1px solid #bcdcf4; border-radius: 6px; background: #dcedfc; color: var(--blue-dark); font-size: .64rem; font-weight: 800; letter-spacing: .1em; }
+        .course-body { flex: 1; padding: 12px 24px 18px; }
+        .course-features, .footer-links { list-style: none; margin: 0; padding: 0; }
+        .course-features li { display: flex; align-items: baseline; gap: 10px; padding-block: 8px; border-bottom: 1px solid var(--line); }
+        .course-features li i { color: var(--blue); }
+        .course-footer { padding: 0 24px 24px; }
+        .cta, .join-section { text-align: center; }
+        .cta { border-block: 1px solid var(--line); }
+        .cta p, .join-section p { margin: 14px auto 23px; max-width: 58ch; }
+        .join-container { max-width: 710px; margin-inline: auto; }
+
+        /* Mentor Story Section */
+        .mentor-story {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 24px;
+            margin-top: 45px;
+            text-align: left;
+            max-width: 760px;
+            margin-inline: auto;
+            box-shadow: var(--shadow);
+            transition: transform 180ms ease;
+        }
+        .mentor-story:hover {
+            transform: translateY(-3px);
+        }
+        .mentor-story-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 3px solid var(--sky);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .mentor-story-text h3 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+            color: var(--blue-dark);
+            line-height: 1.2;
+        }
+        .mentor-story-text p {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin: 0;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        footer { padding-block: 45px 24px; border-top: 1px solid var(--line); }
+        .footer-content { display: grid; grid-template-columns: 1.25fr 1fr 1.25fr .75fr; gap: 24px; margin-bottom: 30px; }
+        .footer-column h3 { margin-bottom: 14px; font-size: 1.2rem; }
+        .footer-column p, .footer-links, .copyright { font-size: .86rem; }
+        .footer-links { display: grid; gap: 8px; color: var(--muted); }
+        .footer-links a { text-decoration: none; }
+        .copyright { padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); }
+
+        .modal { display: none; position: fixed; inset: 0; z-index: 20; overflow-y: auto; padding: 24px 12px; background: rgb(17 39 66 / .45); }
+        .modal-content { width: min(100%, 600px); margin: 20px auto; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: var(--shadow); }
+        .modal-header { padding: 24px; background: var(--sky); text-align: center; }
+        .modal-header h2 { font-size: 2rem; margin-bottom: 5px; }
+        .modal-body, .modal-footer { padding: clamp(16px, 4vw, 28px); }
+        .modal-body h3 { margin-bottom: 10px; font-size: 1.25rem; }
+        .payment-method, .instructions { margin-block: 16px 20px; }
+        .payment-method { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #f8fcff; }
+        .instructions ul { margin: 0; padding-left: 20px; }
+        .whatsapp-section { display: grid; gap: 12px; }
+        .modal-footer { border-top: 1px solid var(--line); text-align: center; }
+
+        .intro-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            display: grid;
+            place-items: center;
+            pointer-events: none;
+            background: radial-gradient(ellipse at center, #e1f3ff, #fff 58%);
+            animation: intro-exit 1.4s ease both;
+        }
+        .brand-reveal { display: grid; justify-items: center; gap: 23px; padding: 20px; text-align: center; animation: sculpture-in .55s ease-out both; }
+        .brand-mark-large { width: 144px; height: 144px; border-radius: 26px; font-size: 2.45rem; }
+        .brand-name { font: 600 clamp(1.7rem, 6vw, 3.4rem)/1 var(--heading); letter-spacing: -.05em; }
+        @keyframes intro-exit {
+            0%, 68% { visibility: visible; opacity: 1; }
+            100% { visibility: hidden; opacity: 0; }
+        }
+        @keyframes sculpture-in {
+            from { opacity: 0; transform: translateY(12px) scale(.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes sadBounce {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .broker-grid { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 30px; margin-bottom: 20px; }
+        .broker-card { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; border: 1px solid var(--line); border-radius: 15px; background: #fff; text-decoration: none; color: var(--ink); transition: transform 0.2s ease; box-shadow: 0 4px 10px rgba(0,0,0,0.05); width: 160px; }
+        .broker-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        .broker-card img { width: 100px; height: 100px; object-fit: contain; border-radius: 10px; }
+
+        @media (max-width: 950px) {
+            .header-action { display: none; }
+            .footer-content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 700px) {
+            [id] { scroll-margin-top: 135px; }
+            .container { width: calc(100% - 36px); }
+            .header-content { min-height: 0; flex-direction: column; gap: 12px; padding-block: 12px; }
+            nav ul { justify-content: center; gap: 6px 16px; }
+            nav a { font-size: .76rem; }
+            .hero-layout { grid-template-columns: 1fr; min-height: 0; padding-block: 42px 20px; }
+            .hero h1 { font-size: clamp(2.6rem, 10.5vw, 4.75rem); }
+            .hero-art { width: min(108%, 490px); margin: -12px auto 0; justify-self: center; }
+            .hero-art figcaption { right: 8%; bottom: 1%; font-size: .57rem; }
+            .hero-index span { padding: 12px 5px; font-size: .61rem; }
+            .hero-index b { display: block; margin-right: 0; }
+            .performance > .container, .course-grid { grid-template-columns: 1fr; }
+            .stats { grid-column: 1; grid-row: auto; margin-top: 14px; }
+            .section-header { flex-direction: column; align-items: flex-start; }
+            .mentor-story { flex-direction: column; text-align: center; gap: 16px; }
+        }
+        @media (max-width: 380px) {
+            .footer-content { grid-template-columns: 1fr; }
+            .broker-grid { flex-direction: column; align-items: center; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .intro-overlay { display: none; }
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="intro-overlay" aria-hidden="true">
+        <div class="brand-reveal">
+            <div class="brand-mark brand-mark-large">
+                <span>FX</span>
+                <img src="kimkay-logo.webp" alt="" width="144" height="144" fetchpriority="high" hidden onload="this.hidden = false">
+            </div>
+            <div class="brand-name">Kimkay FX Academy</div>
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a class="logo" href="#home">
+                    <span class="brand-mark" aria-hidden="true">
+                        <span>FX</span>
+                        <img src="kimkay-logo.webp" alt="" width="42" height="42" hidden onload="this.hidden = false">
+                    </span>
+                    <span>Kimkay <small>FX Academy</small></span>
+                </a>
+                <nav aria-label="Main navigation">
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#performance">Performance</a></li>
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#investments">Investments</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <a class="btn btn-outline header-action" href="#courses">Explore courses <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+    <section class="hero" id="home">
+        <div class="container hero-layout">
+            <div class="hero-content">
+                <p class="eyebrow"><span></span> The forex mentorship academy</p>
+                <h1>Learn to trade.<br><em>Think in markets.</em></h1>
+                <p class="hero-description">Build your forex trading skills with Kimkay FX Academy. Explore mentorship, market analysis, and trading resources for every experience level.</p>
+                <div class="btn-group">
+                    <a href="#courses" class="btn btn-primary">Explore mentorship <span aria-hidden="true">↗</span></a>
+                    <a href="#contact" class="btn btn-outline">Contact us</a>
+                </div>
+            </div>
+            <figure class="hero-art" aria-hidden="true">
+                <img src="market-sculpture.svg" alt="" width="640" height="560" fetchpriority="high">
+                <figcaption><span>01 /</span> Market structure <span>Illustration</span></figcaption>
+            </figure>
+        </div>
+        <div class="container">
+            <div class="hero-index">
+                <span><b>01</b> Forex education</span>
+                <span><b>02</b> Trading mentorship</span>
+                <span><b>03</b> Market analysis</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="performance" id="performance">
+        <div class="container">
+            <p class="section-kicker">01 / Performance</p>
+            <h2 class="section-title">Trading Performance</h2>
+            <div class="stats" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+                <img src="https://sanimgcdn.com/u/d614fa6f35ff22f36165c37e6a3bbd56.jpg" alt="Man of the Year International Trade" loading="lazy" style="width: 100%; max-width: 250px; height: auto; border-radius: 12px; box-shadow: var(--shadow);">
+                <p style="font-weight:800; color:var(--blue); margin-top:15px; font-size: 1.1rem; letter-spacing: -0.5px;">Man of the Year International Trade</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="courses" id="courses">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <p class="section-kicker">02 / The academy</p>
+                    <h2 class="section-title">Mentorship Courses</h2>
+                    <p>Choose from our comprehensive trading programs designed for all skill levels</p>
+                </div>
+                <button class="btn btn-outline" id="learnWebsiteBtn">Learn on website mentorship</button>
+            </div>
+            
+            <div class="course-grid">
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 class="course-title">Lifetime Mentorship</h3>
+                        <div class="course-price">$150 <span>one-time</span></div>
+                        <p>Comprehensive lifetime trading mentorship program</p>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> One-on-one mentorship</li>
+                            <li><i class="fas fa-check-circle"></i> Advanced trading strategies</li>
+                            <li><i class="fas fa-check-circle"></i> Market analysis techniques</li>
+                            <li><i class="fas fa-check-circle"></i> Lifetime access to resources</li>
+                        </ul>
+                    </div>
+                    <div class="course-footer">
+                        <button class="btn btn-primary btn-block enroll-btn" data-course="Lifetime Mentorship" data-price="150">Enroll Now</button>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 class="course-title">Weekly Signals</h3>
+                        <div class="course-price">$10 <span>per week</span></div>
+                        <p>Weekly access to premium trading signals</p>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> Weekly trading signals</li>
+                            <li><i class="fas fa-check-circle"></i> Market analysis updates</li>
+                            <li><i class="fas fa-check-circle"></i> Basic support</li>
+                            <li><i class="fas fa-check-circle"></i> Renews weekly</li>
+                        </ul>
+                    </div>
+                    <div class="course-footer">
+                        <button class="btn btn-primary btn-block enroll-btn" data-course="Weekly Signals" data-price="10">Enroll Now</button>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 class="course-title">Bi-Weekly Signals</h3>
+                        <div class="course-price">$15 <span>bi-weekly</span></div>
+                        <p>Access to trading signals every two weeks</p>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> Bi-weekly trading signals</li>
+                            <li><i class="fas fa-check-circle"></i> Market analysis updates</li>
+                            <li><i class="fas fa-check-circle"></i> Basic support</li>
+                            <li><i class="fas fa-check-circle"></i> Renews bi-weekly</li>
+                        </ul>
+                    </div>
+                    <div class="course-footer">
+                        <button class="btn btn-primary btn-block enroll-btn" data-course="Bi-Weekly Signals" data-price="15">Enroll Now</button>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-header">
+                        <div class="popular-badge">BEST VALUE</div>
+                        <h3 class="course-title">Lifetime Signals</h3>
+                        <div class="course-price">$60 <span>one-time</span></div>
+                        <p>Lifetime access to all premium trading signals</p>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> Lifetime trading signals</li>
+                            <li><i class="fas fa-check-circle"></i> Priority support</li>
+                            <li><i class="fas fa-check-circle"></i> Exclusive market analysis</li>
+                            <li><i class="fas fa-check-circle"></i> One-time payment</li>
+                        </ul>
+                    </div>
+                    <div class="course-footer">
+                        <button class="btn btn-primary btn-block enroll-btn" data-course="Lifetime Signals" data-price="60">Enroll Now</button>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 class="course-title">Monthly Signals</h3>
+                        <div class="course-price">$30 <span>per month</span></div>
+                        <p>Monthly access to premium trading signals</p>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-features">
+                            <li><i class="fas fa-check-circle"></i> Monthly trading signals</li>
+                            <li><i class="fas fa-check-circle"></i> Market analysis updates</li>
+                            <li><i class="fas fa-check-circle"></i> Standard support</li>
+                            <li><i class="fas fa-check-circle"></i> Renews monthly</li>
+                        </ul>
+                    </div>
+                    <div class="course-footer">
+                        <button class="btn btn-primary btn-block enroll-btn" data-course="Monthly Signals" data-price="30">Enroll Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="performance" id="investments">
+        <div class="container">
+            <p class="section-kicker">03 / Investments</p>
+            <h2 class="section-title">Investment Opportunities</h2>
+            <div class="stats">
+                <h3>Start Investing with Kimkay FX Academy</h3>
+                <div class="stats-value">from $350</div>
+                <div class="stats-desc">Earn passive income with expert-managed accounts</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta" id="contact">
+        <div class="container">
+            <h2>Ready to Trade like a Pro with Kimkay FX Academy?</h2>
+            <p>Join our community of successful traders and take your skills to the next level today.</p>
+            <a href="#courses" class="btn btn-primary">Get Started Today</a>
+
+            <!-- Mentor Story Section -->
+            <div class="mentor-story">
+                <img src="founder.png" alt="Mentor Kimkay" class="mentor-story-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'120\' height=\'120\'><rect width=\'120\' height=\'120\' fill=\'%23eaf6ff\'/><text x=\'50%\' y=\'50%\' font-family=\'Arial\' font-size=\'12\' fill=\'%231b62a3\' text-anchor=\'middle\' dominant-baseline=\'middle\'>Mentor</text></svg>'">
+                <div class="mentor-story-text">
+                    <h3>My Journey: From Humble Beginnings to Success</h3>
+                    <p>"I started with nothing but a dream and a small trading account. Through discipline, risk management, and relentless learning, I turned that humble beginning into a successful trading career. Now, I'm here to help you do the same. Your journey to financial freedom starts today."</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    
+    <section class="join-section">
+        <div class="container">
+            <div class="join-container">
+                <h2>Create Your Trading Account Now</h2>
+                <p>Connect with Kimkay FX Academy to get started.</p>
+                <a href="https://wa.me/263779894763" class="btn btn-primary">
+                    <i class="fas fa-user-plus"></i> Join Now
+                </a>
+
+                <div class="broker-grid">
+                    <a href="https://t.deriv.link?t=X22F56ZAN24H" target="_blank" class="broker-card" title="Deriv">
+                        <img src="https://sanimgcdn.com/u/81399bc1245e34e96302b801087dfef8.png" alt="Deriv" loading="lazy">
+                    </a>
+                    <a href="https://track.gowt.me/visit/?bta=39316&brand=weltrade" target="_blank" class="broker-card" title="Weltrade">
+                        <img src="https://sanimgcdn.com/u/ab8615e541f4814579d74bcdd87867e0.png" alt="Weltrade" loading="lazy">
+                    </a>
+                    <a href="https://one.exnessonelink.com/a/f6rl7ogrh1" target="_blank" class="broker-card" title="Exness">
+                        <img src="https://sanimgcdn.com/u/aca638fd87df9d8617eb8dfe69218cbd.jpg" alt="Exness" loading="lazy">
+                    </a>
+                    <a href="https://one.justmarkets.link/a/5ih3h0wxv5" target="_blank" class="broker-card" title="Just Markets">
+                        <img src="https://sanimgcdn.com/u/99a0aef56a0fc4210bca480f8f492327.png" alt="Just Markets" loading="lazy">
+                    </a>
+                </div>
+                
+                <p style="text-align: center; margin-top: 15px; font-weight: 700; color: var(--muted); font-size: 0.95rem; margin-bottom: 30px;">Click a broker logo above to create your trading account.</p>
+
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Kimkay FX Academy</h3>
+                    <p>Forex mentorship and proven strategies from a professional trader.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Courses</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Lifetime Mentorship</a></li>
+                        <li><a href="#">Weekly Signals</a></li>
+                        <li><a href="#">Bi-Weekly Signals</a></li>
+                        <li><a href="#">Lifetime Signals</a></li>
+                        <li><a href="#">Monthly Signals</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://wa.me/263779894763" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp: +263779894763</a></li>
+                        <li><a href="tel:+263779894763"><i class="fas fa-phone"></i> Direct Call: +263779894763</a></li>
+                        <li><a href="https://instagram.com/real_boss_kimkay_fx" target="_blank"><i class="fab fa-instagram"></i> @real_boss_kimkay_fx</a></li>
+                        <li><a href="mailto:mandembwepolite@gmail.com"><i class="fas fa-envelope"></i> mandembwepolite@gmail.com</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Risk Disclosure</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2026 Kimkay FX Academy. All rights reserved. Trading involves substantial risk.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Payment</h2>
+                <p>Kimkay FX Academy</p>
+            </div>
+            
+            <div class="modal-body">
+                <h3>Request Account Details</h3>
+                
+                <div class="payment-methods">
+                    <div class="payment-method">
+                        <h3>Bank Transfer & Mobile Money</h3>
+                        <p>Contact us for account details via WhatsApp</p>
+                    </div>
+                </div>
+                
+                <div class="instructions">
+                    <h3>Payment Instructions</h3>
+                    <ul>
+                        <li>Request account details via WhatsApp</li>
+                        <li>Use the exact amount: $<span id="coursePrice">15</span></li>
+                        <li>Send payment confirmation screenshot to WhatsApp: +263779894763</li>
+                        <li>Include your full name and selected course in the message</li>
+                        <li>Access details will be sent within 24 hours of payment confirmation</li>
+                    </ul>
+                </div>
+                
+                <div class="whatsapp-section">
+                    <h3>Request Account Details</h3>
+                    <button class="btn whatsapp-btn" id="whatsappBtn">
+                        <i class="fab fa-whatsapp"></i> Request via WhatsApp
+                    </button>
+                    <button class="btn btn-primary btn-block" id="requestDetailsBtn">Request Account Details</button>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-back" id="backBtn">Back to Courses</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coming Soon Modal -->
+    <div class="modal" id="comingSoonModal">
+        <div class="modal-content" style="text-align: center;">
+            <div class="modal-header">
+                <h2>Coming Soon</h2>
+                <p>Kimkay FX Academy</p>
+            </div>
+            <div class="modal-body" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px;">
+                <div style="font-size: 6rem; animation: sadBounce 2s infinite ease-in-out; line-height: 1;">😢</div>
+                <h3 style="margin-top: 20px; font-size: 1.5rem;">Feature coming soon!</h3>
+                <p style="color: var(--muted); margin-top: 10px;">We are working hard to bring you the best website mentorship platform.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-back" id="closeComingSoonBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Payment Modal Logic ---
+            const modal = document.getElementById('paymentModal');
+            const enrollBtns = document.querySelectorAll('.enroll-btn');
+            const coursePrice = document.getElementById('coursePrice');
+            const backBtn = document.getElementById('backBtn');
+            const whatsappBtn = document.getElementById('whatsappBtn');
+            const requestDetailsBtn = document.getElementById('requestDetailsBtn');
+
+            let currentCourse = '';
+            let currentPrice = '';
+            const whatsappNumber = '263779894763';
+
+            enrollBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    currentCourse = this.getAttribute('data-course');
+                    currentPrice = this.getAttribute('data-price');
+                    
+                    coursePrice.textContent = currentPrice;
+                    
+                    modal.style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            backBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            window.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+                if (e.target === comingSoonModal) {
+                    comingSoonModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            whatsappBtn.addEventListener('click', function() {
+                const message = `Hello Kimkay FX Academy, I am interested in the ${currentCourse} course priced at $${currentPrice}. Please send me your account details. My name is [Your Full Name].`;
+                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+            });
+
+            requestDetailsBtn.addEventListener('click', function() {
+                const message = `Hello Kimkay FX Academy, I would like to request account details for the ${currentCourse} course. My name is [Your Full Name].`;
+                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+            });
+
+            // --- Coming Soon Modal Logic ---
+            const learnWebsiteBtn = document.getElementById('learnWebsiteBtn');
+            const comingSoonModal = document.getElementById('comingSoonModal');
+            const closeComingSoonBtn = document.getElementById('closeComingSoonBtn');
+
+            learnWebsiteBtn.addEventListener('click', function() {
+                comingSoonModal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            });
+
+            closeComingSoonBtn.addEventListener('click', function() {
+                comingSoonModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+    </script>
+</body>
+</html>
